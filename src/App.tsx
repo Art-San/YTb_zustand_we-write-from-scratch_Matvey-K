@@ -1,36 +1,10 @@
 import { useState } from "react";
-import { createStore } from "./createStore";
+import { useTaskStore } from "./useTaskStore";
 
-type Task = {
-  text: string;
-  id: number;
-};
-
-type TaskStore = {
-  tasks: Task[];
-  counter: number;
-  addTask: (text: string) => void;
-  setCounter: (count: number) => void;
-};
-
-const taskStore = createStore<TaskStore>((set, get) => ({
-  tasks: [],
-  counter: 0,
-  addTask: (text: string) => {
-    const { tasks, counter } = get();
-    const newTask = { text, id: counter + 1 };
-    set({
-      tasks: [...tasks, newTask],
-      counter: counter + 1,
-    });
-  },
-  setCounter: (count: number) => set({ counter: count }),
-}));
-
-export default function App() {
+export const App = () => {
   const [input, setInput] = useState("");
-  const tasks = taskStore.use((state) => state.tasks);
-  const addTask = taskStore.use((state) => state.addTask);
+  const tasks = useTaskStore((state) => state.tasks);
+  const addTask = useTaskStore((state) => state.addTask);
 
   const handleAdd = () => {
     if (input.trim()) {
@@ -60,4 +34,4 @@ export default function App() {
       </ul>
     </div>
   );
-}
+};
